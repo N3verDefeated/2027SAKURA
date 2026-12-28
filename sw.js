@@ -1,5 +1,5 @@
 // 春櫻漫旅 2027 — Service Worker (v4 全實景照片 100% 離線快取)
-const CACHE_NAME = "sakura-roadtrip-2027-v4";
+const CACHE_NAME = "sakura-roadtrip-2027-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -39,6 +39,7 @@ const PRECACHE_URLS = [
   "./images/hotel_fushimi.jpg",
   "./images/hotel_ina.jpg",
   "./images/hotel_suimeikan.jpg",
+  "./images/hotel_suimeikan_award.jpg",
   "./images/hotel_wakyu.jpg"
 ];
 

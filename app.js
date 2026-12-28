@@ -269,7 +269,9 @@ function renderDayView(dayId) {
       <div class="hotel-banner-label">🏨 ${day.id === 7 ? "旅程圓滿收尾" : "今晚入住・特色住宿介紹"}</div>
       <div>${day.hotel.image
         ? `<img class="spot-photo" src="${day.hotel.image}" alt="${day.hotel.name}" loading="lazy" onerror="replaceWithFallbackSvg(this, '${day.hotel.svgArt}')">`
-        : getSpotSvgIllustration(day.hotel.svgArt)}</div>
+        : getSpotSvgIllustration(day.hotel.svgArt)}${day.hotel.awardImage
+        ? `<img src="${day.hotel.awardImage}" alt="${day.hotel.name} 獲獎紀錄" loading="lazy" style="width:100%;height:auto;display:block;border-top:2px solid #F5D5DE;">`
+        : ""}</div>
       <div class="hotel-body">
         <h3 class="spot-title">${day.hotel.name}</h3>
         <div class="spot-romaji">${day.hotel.romaji}</div>
