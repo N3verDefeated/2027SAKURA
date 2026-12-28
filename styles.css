@@ -1,0 +1,713 @@
+/* 春櫻漫旅 2027 — 吉卜力櫻花繪本風 CSS */
+:root {
+  --bg-cream: #FFF9F5;
+  --bg-blush: #FFF0F4;
+  --card-bg: #FFFFFF;
+  --sakura-light: #FCE4EC;
+  --sakura-mid: #F4A2B8;
+  --sakura-deep: #D95F80;
+  --sakura-dark: #A83E5C;
+  --ghibli-green: #6D9B74;
+  --ghibli-green-soft: #EBF5EC;
+  --text-main: #3E2A28;
+  --text-sub: #6E5450;
+  --border-soft: #F5D5DE;
+  --shadow-soft: 0 8px 24px rgba(217, 95, 128, 0.10);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --base-font: 17px;
+}
+
+body.font-xl {
+  --base-font: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(252, 224, 232, 0.55) 0%, transparent 40%),
+    radial-gradient(circle at 88% 22%, rgba(235, 245, 236, 0.6) 0%, transparent 45%);
+  color: var(--text-main);
+  font-family: "Hiragino Maru Gothic ProN", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: var(--base-font);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* 飄落櫻花花瓣 */
+#sakura-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+body.no-petals #sakura-layer {
+  display: none;
+}
+.petal {
+  position: absolute;
+  top: -24px;
+  width: 14px;
+  height: 10px;
+  background: radial-gradient(circle at 30% 30%, #FFE4EC, #F49DB4);
+  border-radius: 60% 40% 70% 30% / 60% 30% 70% 40%;
+  opacity: 0.72;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.75; }
+  90% { opacity: 0.6; }
+  100% {
+    transform: translate3d(80px, 105vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* 頁首 Hero */
+.app-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FCE3EB 0%, #FFF6F0 55%, #EBF5EC 100%);
+  border-bottom: 2px dashed var(--border-soft);
+  padding: 18px 16px 14px;
+}
+.header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand-title {
+  margin: 0;
+  font-size: 1.55em;
+  font-weight: 900;
+  color: var(--sakura-dark);
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.92em;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+.header-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tool-btn {
+  border: 1.5px solid var(--sakura-mid);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--sakura-dark);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.85em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.tool-btn:active { transform: scale(0.95); }
+.tool-btn.active {
+  background: var(--sakura-deep);
+  color: #FFFFFF;
+  border-color: var(--sakura-deep);
+}
+.offline-pill {
+  font-size: 0.78em;
+  font-weight: 700;
+  background: var(--ghibli-green-soft);
+  color: #3D6B44;
+  border: 1px solid #BCE0C1;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.trip-meta-strip {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.86em;
+}
+.meta-chip {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* 頂部可切換 Day 1–Day 7 導覽列 */
+.day-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 249, 245, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--border-soft);
+  padding: 10px 12px;
+}
+.day-nav {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.day-nav::-webkit-scrollbar { display: none; }
+
+.nav-pill {
+  flex: 0 0 auto;
+  border: 2px solid var(--border-soft);
+  background: #FFFFFF;
+  color: var(--text-main);
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-size: 0.92em;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  transition: all 0.18s ease;
+  min-width: 68px;
+}
+.nav-pill small {
+  font-size: 0.74em;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+.nav-pill.active {
+  background: linear-gradient(135deg, #EE7C98, #D95F80);
+  color: #FFFFFF;
+  border-color: #D95F80;
+  box-shadow: 0 4px 12px rgba(217, 95, 128, 0.3);
+  transform: translateY(-1px);
+}
+.nav-pill.active small {
+  color: #FFEBF0;
+}
+.nav-pill.budget-pill {
+  background: #FFF9E6;
+  border-color: #F2D28B;
+  color: #7A5413;
+}
+.nav-pill.budget-pill.active {
+  background: linear-gradient(135deg, #E5A632, #CC891D);
+  border-color: #CC891D;
+  color: #FFFFFF;
+}
+
+/* 主要內容區 */
+.main-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 14px 48px;
+}
+
+/* 每日總覽卡 */
+.day-hero-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 18px;
+}
+.day-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.day-badge {
+  background: var(--sakura-light);
+  color: var(--sakura-dark);
+  font-weight: 900;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.92em;
+}
+.transport-badge {
+  background: var(--ghibli-green-soft);
+  color: #386641;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.86em;
+}
+.day-theme-title {
+  margin: 6px 0 12px;
+  font-size: 1.32em;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.day-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .day-info-grid { grid-template-columns: 1fr; }
+}
+.info-box {
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.info-box-label {
+  font-size: 0.78em;
+  font-weight: 800;
+  color: var(--sakura-dark);
+  margin-bottom: 2px;
+}
+.info-box-value {
+  font-size: 0.98em;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.info-box-sub {
+  font-size: 0.82em;
+  color: var(--text-sub);
+}
+
+/* 區域路線圖＋小車動畫卡 */
+.route-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 20px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.section-title {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 900;
+  color: var(--sakura-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.replay-btn {
+  border: 1.5px solid var(--sakura-mid);
+  background: var(--sakura-light);
+  color: var(--sakura-dark);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84em;
+  font-weight: 800;
+  cursor: pointer;
+}
+.replay-btn:active { transform: scale(0.95); }
+
+.route-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-soft);
+}
+.route-summary-text {
+  margin: 10px 4px 0;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+/* 小車可愛搖晃動畫 */
+.vehicle-wobble {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: ghibliWobble 0.45s ease-in-out infinite alternate;
+}
+@keyframes ghibliWobble {
+  0%   { transform: translateY(0px) rotate(-4deg); }
+  50%  { transform: translateY(-3px) rotate(1deg); }
+  100% { transform: translateY(0.5px) rotate(4deg); }
+}
+
+/* 景點圖文卡片 */
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.spot-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.spot-media {
+  position: relative;
+  width: 100%;
+  background: var(--bg-blush);
+}
+.spot-photo {
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  display: block;
+}
+.spot-dual-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+.spot-dual-photos img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+.art-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.spot-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+.tag-sakura   { background: #FFF0F4; color: #B83A5E; border: 1.5px solid #F4A2B8; }
+.tag-night    { background: #3D2B4C; color: #FFE3EE; border: 1.5px solid #9B6BA8; }
+.tag-optional { background: #EEF7EE; color: #3A6B44; border: 1.5px solid #9BC9A2; }
+.tag-food     { background: #FFF6E0; color: #9C5A14; border: 1.5px solid #F2C478; }
+.tag-shop     { background: #EEF5FF; color: #2D5A9E; border: 1.5px solid #9EC0F2; }
+
+.spot-body {
+  padding: 16px 18px 18px;
+}
+.spot-title {
+  margin: 0;
+  font-size: 1.24em;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.spot-romaji {
+  margin: 2px 0 10px;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: #9A7A76;
+}
+.spot-desc {
+  margin: 0 0 12px;
+  font-size: 0.98em;
+  color: var(--text-main);
+}
+.spot-tip {
+  background: #FFF7F9;
+  border-left: 4px solid var(--sakura-mid);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92em;
+  color: #5C3D42;
+}
+
+/* 特色住宿介紹卡 */
+.hotel-card {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF3F6 100%);
+  border: 2px solid #F2B8C6;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+}
+.hotel-banner-label {
+  background: linear-gradient(90deg, #E87A90, #F29CB0);
+  color: #FFFFFF;
+  font-weight: 900;
+  padding: 9px 18px;
+  font-size: 0.96em;
+  letter-spacing: 0.04em;
+}
+.hotel-body {
+  padding: 16px 18px 20px;
+}
+.hotel-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.hotel-badge {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.84em;
+  font-weight: 800;
+  color: var(--sakura-dark);
+}
+
+/* 底部上一天／下一天 */
+.day-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pager-btn {
+  flex: 1;
+  border: 2px solid var(--border-soft);
+  background: #FFFFFF;
+  color: var(--sakura-dark);
+  border-radius: 16px;
+  padding: 13px 16px;
+  font-size: 0.96em;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+.pager-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pager-btn.primary {
+  background: linear-gradient(135deg, #EE7C98, #D95F80);
+  color: #FFFFFF;
+  border-color: #D95F80;
+}
+
+/* 預算與個人記帳區 */
+.budget-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 20px;
+}
+.summary-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+@media (max-width: 560px) {
+  .summary-kpi-grid { grid-template-columns: 1fr; }
+}
+.kpi-box {
+  background: var(--bg-blush);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.kpi-box.green {
+  background: var(--ghibli-green-soft);
+  border-color: #C2E0C6;
+}
+.kpi-label {
+  font-size: 0.8em;
+  font-weight: 800;
+  color: var(--text-sub);
+}
+.kpi-value {
+  font-size: 1.32em;
+  font-weight: 900;
+  color: var(--sakura-dark);
+  margin-top: 2px;
+}
+.kpi-box.green .kpi-value {
+  color: #366640;
+}
+
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  background: var(--bg-cream);
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+}
+.budget-row-left {
+  flex: 1;
+}
+.budget-cat {
+  font-weight: 900;
+  font-size: 0.96em;
+  color: var(--text-main);
+}
+.budget-note {
+  font-size: 0.82em;
+  color: var(--text-sub);
+}
+.budget-amt {
+  text-align: right;
+  font-weight: 900;
+  color: var(--sakura-dark);
+  white-space: nowrap;
+}
+.budget-amt small {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+/* 個人記帳下拉式表單 */
+.ledger-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .ledger-form { grid-template-columns: 1fr; }
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.form-group.full {
+  grid-column: 1 / -1;
+}
+.form-group label {
+  font-size: 0.86em;
+  font-weight: 800;
+  color: var(--text-sub);
+}
+.form-control {
+  width: 100%;
+  padding: 11px 13px;
+  font-size: 1em;
+  font-family: inherit;
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  background: #FFFDFB;
+  color: var(--text-main);
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--sakura-deep);
+}
+.submit-expense-btn {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #EE7C98, #D95F80);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 1.05em;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(217, 95, 128, 0.28);
+}
+.submit-expense-btn:active { transform: scale(0.98); }
+
+.expense-table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #FFFDFB;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+.expense-meta {
+  font-size: 0.82em;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+.expense-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.del-btn {
+  border: none;
+  background: #FFE4EA;
+  color: #B83A5E;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.84em;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ledger-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.flight-box {
+  background: #FFF8EB;
+  border: 1.5px dashed #E8B86D;
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-size: 0.88em;
+  color: #5C4422;
+  margin-top: 14px;
+}
+.flight-box div + div { margin-top: 5px; }
+
+.app-footer {
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 0.84em;
+  padding: 12px 16px 32px;
+}

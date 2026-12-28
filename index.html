@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>春櫻漫旅 2027｜日本中部・北陸賞櫻自駕</title>
+  <meta name="description" content="2027/4/4–4/10 日本中部北陸賞櫻 4 人自駕同行者輕量版旅遊 App，支援完整離線瀏覽。">
+  <meta name="theme-color" content="#F7C6D0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="春櫻漫旅2027">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="sakura-layer" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div>
+          <h1 class="brand-title">🌸 春櫻漫旅 2027</h1>
+          <p class="brand-subtitle">日本中部・北陸賞櫻自駕同行手冊</p>
+        </div>
+        <div class="header-tools">
+          <button id="btn-font-size" class="tool-btn" type="button">🔍 放大字體</button>
+          <button id="btn-petals" class="tool-btn active" type="button">🌸 飄櫻開</button>
+          <span id="offline-badge" class="offline-pill">離線快取中…</span>
+        </div>
+      </div>
+
+      <div class="trip-meta-strip">
+        <span class="meta-chip">📅 2027/04/04（日）– 04/10（六）</span>
+        <span class="meta-chip">🗓️ 7 天 6 夜</span>
+        <span class="meta-chip">👨‍👩‍👧‍👦 4 位大人・自駕為主</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="day-nav-wrap" aria-label="行程日期切換">
+    <div id="day-nav" class="day-nav"></div>
+  </nav>
+
+  <main id="main-content" class="main-container"></main>
+
+  <footer class="app-footer">
+    🌸 春櫻漫旅 2027・願這趟賞櫻自駕留下最溫暖的回憶 🌸<br>
+    資料依行程表 v4 整理｜支援加入手機主畫面離線使用
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./illustrations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

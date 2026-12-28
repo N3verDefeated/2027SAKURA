@@ -1,0 +1,25 @@
+{
+  "name": "春櫻漫旅 2027｜日本中部北陸賞櫻自駕",
+  "short_name": "春櫻漫旅2027",
+  "description": "2027/4/4–4/10 日本中部北陸 4 人賞櫻自駕同行者輕量版離線 App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F5",
+  "theme_color": "#F7C6D0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
