@@ -1,5 +1,5 @@
-// 春櫻漫旅 2027 — Service Worker (100% 離線快取)
-const CACHE_NAME = "sakura-roadtrip-2027-v1";
+// 春櫻漫旅 2027 — Service Worker (v4 全實景照片 100% 離線快取)
+const CACHE_NAME = "sakura-roadtrip-2027-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -10,20 +10,36 @@ const PRECACHE_URLS = [
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./images/d1_pokemon.jpg",
   "./images/d1_river_sakura.jpg",
   "./images/d1_tsuruma.jpg",
   "./images/d2_enakyo.jpg",
   "./images/d2_kozenji.jpg",
+  "./images/d2_meijitei.jpg",
+  "./images/d2_rokudo.jpg",
   "./images/d2_takato.jpg",
   "./images/d3_garyuzakura.jpg",
   "./images/d3_takayama.jpg",
   "./images/d4_matsukawa_night.jpg",
   "./images/d4_shirakawago.jpg",
+  "./images/d4_starbucks.jpg",
   "./images/d5_funagawa.jpg",
   "./images/d5_takada.jpg",
   "./images/d6_doraemon.jpg",
+  "./images/d6_kenrokuen.jpg",
+  "./images/d6_pokemon.jpg",
+  "./images/d6_takaoka_park.jpg",
+  "./images/d7_airport_ebi.jpg",
+  "./images/d7_airport_flight.jpg",
+  "./images/d7_gujo.jpg",
   "./images/d7_matsukawa_boat.jpg",
-  "./images/hero_funagawa.jpg"
+  "./images/d7_monet.jpg",
+  "./images/d7_usuzumi.jpg",
+  "./images/hero_funagawa.jpg",
+  "./images/hotel_fushimi.jpg",
+  "./images/hotel_ina.jpg",
+  "./images/hotel_suimeikan.jpg",
+  "./images/hotel_wakyu.jpg"
 ];
 
 self.addEventListener("install", event => {

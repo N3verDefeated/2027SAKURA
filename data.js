@@ -68,6 +68,7 @@ const DAYS_DATA = [
         romaji: "Pokémon Center Nagoya",
         tag: "🛍️ 逛街購物",
         tagType: "shop",
+        image: "./images/d1_pokemon.jpg",
         svgArt: "pokemon",
         highlight: "位於矢場町站旁的名古屋 PARCO 東館 2F，空間明亮好逛，有許多日本限定周邊與可愛的寶可夢布偶。",
         eatOrTip: "💡 小提醒：這天是星期日，人潮可能較多，建議提早留意現場是否需要抽整理券入場，順便在榮／矢場町商圈享用午餐。"
@@ -85,6 +86,7 @@ const DAYS_DATA = [
     hotel: {
       name: "名古屋伏見舒適飯店",
       romaji: "Comfort Hotel Nagoya Fushimi",
+      image: "./images/hotel_fushimi.jpg",
       svgArt: "hotel_city",
       badges: ["🍳 附免費自助早餐", "🚇 地鐵伏見站步行可達", "🧳 清晨可先寄放行李"],
       desc: "地理位置極佳的商務飯店，位處名古屋站與榮商圈之間，搭地鐵逛街、賞夜櫻都超順路。房型乾淨舒適，隔天一早享用完豐盛早餐後，就能精神滿滿去取車展開自駕旅程！"
@@ -132,6 +134,7 @@ const DAYS_DATA = [
         romaji: "Meijitei Komagane Honten",
         tag: "🍽️ 必吃名物",
         tagType: "food",
+        image: "./images/d2_meijitei.jpg",
         svgArt: "katsudon",
         highlight: "來到長野駒根絕不能錯過的靈魂美食——「醬汁豬排丼（ソースかつ丼）」！厚切酥脆炸豬排淋上秘製微甜鹹香醬汁，搭配爽口高麗菜絲，超級下飯。",
         eatOrTip: "💡 小提醒：人氣名店若排隊太長，也可以彈性外帶便當，帶到櫻花樹下來場浪漫的春櫻野餐！"
@@ -141,6 +144,7 @@ const DAYS_DATA = [
         romaji: "Rokudō no Tsutsumi",
         tag: "✨ 花況選停",
         tagType: "optional",
+        image: "./images/d2_rokudo.jpg",
         svgArt: "rokudo",
         highlight: "伊那市在地人私藏的賞櫻景點，整排盛開的櫻花倒映在寧靜池面上，天氣晴朗時還能遠眺白雪覆頂的南阿爾卑斯山脈。",
         eatOrTip: "💡 小提醒：視當日花況與車位決定是否快閃 20–30 分鐘拍照。"
@@ -158,6 +162,7 @@ const DAYS_DATA = [
     hotel: {
       name: "Hotel Route-Inn Ina Inter",
       romaji: "ホテルルートイン伊那インター",
+      image: "./images/hotel_ina.jpg",
       svgArt: "hotel_onsen",
       badges: ["♨️ 館內大浴場泡湯", "🅿️ 免費平面停車", "🍳 附自助早餐"],
       desc: "距離伊那交流道超近，賞完高遠夜櫻開車下山就能輕鬆入住，避開山城塞車！館內設有寬敞大浴場，逛完微冷的夜櫻後泡個熱湯最療癒，隔天還能免費享用熱騰騰的自助早餐。"
@@ -211,6 +216,7 @@ const DAYS_DATA = [
     hotel: {
       name: "下呂溫泉 水明館",
       romaji: "Gero Onsen Suimeikan",
+      image: "./images/hotel_suimeikan.jpg",
       svgArt: "hotel_suimeikan",
       badges: ["♨️ 日本三大名泉・美人湯", "🍱 常磐餐廳・和洋會席晚餐", "👘 42㎡ 日式榻榻米大房", "🅿️ 免費停車"],
       desc: "這趟旅程最享受的溫泉旅館！下呂溫泉與有馬、草津並稱「日本三大名泉」，泉質滑潤有「美人湯」之稱。水明館擁有檜木大浴場、野天風呂與高樓展望浴場三大名湯，傍晚抵達後先悠閒泡湯、逛溫泉街，晚上在常磐餐廳享用精緻和洋會席料理，隔天還有豐盛早餐與晨湯！"
@@ -256,6 +262,7 @@ const DAYS_DATA = [
         romaji: "Fugan Unga Kansui Kōen Starbucks",
         tag: "☕ 世界最美星巴克",
         tagType: "food",
+        image: "./images/d4_starbucks.jpg",
         svgArt: "starbucks_toyama",
         highlight: "曾獲選「全球最美星巴克」之一！大片落地玻璃面向開闊運河與天門橋，春天時河岸櫻花綻放，買杯咖啡坐在戶外草皮看著夕陽與水景，超級愜意。",
         eatOrTip: "💡 小提醒：傍晚就在富山站內的「とやマルシェ」大啖鮮甜的富山灣白蝦丼、螢烏賊或迴轉壽司！"
@@ -273,6 +280,7 @@ const DAYS_DATA = [
     hotel: {
       name: "概念飯店 和休（連住 3 晚）",
       romaji: "Concept Hotel Wakyu",
+      image: "./images/hotel_wakyu.jpg",
       svgArt: "hotel_wakyu",
       badges: ["🛏️ 連住三晚免搬行李", "🍳 附早餐", "🚉 近富山站超方便"],
       desc: "接下來三天以富山市為大本營，完全不用每天收行李！和休飯店融合現代與日式溫潤設計，距離富山車站、環水公園與美食街都非常近，無論開車出遊或搭新幹線都超省力。"
@@ -326,6 +334,7 @@ const DAYS_DATA = [
     hotel: {
       name: "概念飯店 和休（連住第 2 晚）",
       romaji: "Concept Hotel Wakyu",
+      image: "./images/hotel_wakyu.jpg",
       svgArt: "hotel_wakyu",
       badges: ["🛏️ 續住免整理行李", "🚗 夜間返程輕鬆回房"],
       desc: "賞完高田城震撼夜櫻後，直接回到熟悉的和休飯店好好睡一覺！明天不開車，改搭優雅的北陸鐵道與新幹線一日遊，讓辛苦的駕駛好好放鬆一下。"
@@ -371,6 +380,7 @@ const DAYS_DATA = [
         romaji: "Takaoka Kojō Kōen",
         tag: "🌸 護城河櫻花",
         tagType: "sakura",
+        image: "./images/d6_takaoka_park.jpg",
         svgArt: "takaoka_park",
         highlight: "加賀前田家二代藩主建造的古城遺址，護城河面積佔全園三分之一！約 1,800 株櫻花垂落在水面，紅橋、古樹與粉色水鏡交織，清幽又好拍。",
         eatOrTip: "💡 小提醒：散步賞櫻完回到高岡站，接著搭在來線約 40 分鐘就能抵達金澤吃午餐。"
@@ -380,6 +390,7 @@ const DAYS_DATA = [
         romaji: "Kanazawa-jō Kōen / Kenroku-en",
         tag: "🌸 日本三名園",
         tagType: "sakura",
+        image: "./images/d6_kenrokuen.jpg",
         svgArt: "kenrokuen",
         highlight: "日本三大名園之首「兼六園」！招牌徽軫石燈籠、霞之池、曲水與滿園櫻花構成極致日式庭園美學；對面的金澤城公園石垣配粉櫻同樣氣勢非凡。",
         eatOrTip: "🍦 必吃推薦：來金澤一定要吃一支閃亮亮的「金箔霜淇淋」，還可以在茶屋喝杯宇治抹茶配和菓子！"
@@ -389,6 +400,7 @@ const DAYS_DATA = [
         romaji: "Pokémon Center Kanazawa / Hyakubangai",
         tag: "🛍️ 購物美食",
         tagType: "shop",
+        image: "./images/d6_pokemon.jpg",
         svgArt: "pokemon",
         highlight: "位於金澤站東口 FORUS 5F，門口有超華麗的美納斯迎賓雕像！逛完後就在車站「百番街」享用加賀料理、金澤咖哩或迴轉壽司。",
         eatOrTip: "🚄 體驗亮點：回程搭乘帥氣的「北陸新幹線」，只要約 20 分鐘就能咻一下回到富山站！"
@@ -397,6 +409,7 @@ const DAYS_DATA = [
     hotel: {
       name: "概念飯店 和休（連住第 3 晚）",
       romaji: "Concept Hotel Wakyu",
+      image: "./images/hotel_wakyu.jpg",
       svgArt: "hotel_wakyu",
       badges: ["🧳 整理戰利品與秤重", "✈️ 明天準備返程"],
       desc: "北陸行程的最後一晚！回到飯店可以悠閒整理這幾天買的伴手禮與戰利品，確認託運 20kg 與手提 7kg 額度，養足精神迎接最後一天的公路返程。"
@@ -442,6 +455,7 @@ const DAYS_DATA = [
         romaji: "Gujō Hachiman-jō",
         tag: "🏯 天空之城",
         tagType: "sakura",
+        image: "./images/d7_gujo.jpg",
         svgArt: "gujo",
         highlight: "日本最古老的木造重建天守閣！佇立在山頂被櫻花與群山環繞，山腳下的城下町以清澈水渠與食品模型工藝聞名，散步起來靜謐迷人。",
         eatOrTip: "🍽️ 午餐推薦：在郡上老街品嚐飛驒牛料理、手打蕎麥麵或香烤香魚，感受岐阜山城慢步調。"
@@ -451,6 +465,7 @@ const DAYS_DATA = [
         romaji: "Monet no Ike / Neodani Usuzumi-zakura",
         tag: "✨ 順路選停",
         tagType: "optional",
+        image: "./images/d7_monet.jpg",
         svgArt: "monet",
         highlight: "兩處岐阜夢幻秘境：莫內池泉水清澈見底，錦鯉悠游睡蓮間宛如印象派油畫；淡墨櫻則是樹齡超過 1,500 年的日本三大巨櫻之一。",
         eatOrTip: "💡 小提醒：這兩站皆為彈性選停（最多擇一），若時間較緊或遇週六車潮，就直接開往中部國際機場最安心！"
@@ -460,6 +475,8 @@ const DAYS_DATA = [
         romaji: "Chūbu Kokusai Kūkō / Ebi Senbei no Sato",
         tag: "🦐 伴手禮＆返程",
         tagType: "food",
+        image: "./images/d7_airport_ebi.jpg",
+        secondImage: "./images/d7_airport_flight.jpg",
         svgArt: "airport_ebi",
         highlight: "還車後直衝第 1 航廈的名古屋人氣名店「えびせんべいの里（蝦餅之里）」！綜合蝦餅超大包又涮嘴，是帶回台灣送親友的第一名伴手禮。",
         eatOrTip: "✈️ 返程小提醒：蝦餅店營業至 21:00，建議 19:00 前還完車先買好蝦餅整理進託運行李，20:15 前往樂桃櫃檯輕鬆報到（MM723 22:45 起飛）。"

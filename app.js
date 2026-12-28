@@ -1,3 +1,13 @@
+
+window.replaceWithFallbackSvg = function(imgEl, svgKey) {
+  if (!imgEl || !svgKey || typeof getSpotSvgIllustration !== "function") return;
+  const wrapper = document.createElement("div");
+  wrapper.innerHTML = getSpotSvgIllustration(svgKey);
+  if (wrapper.firstElementChild) {
+    imgEl.replaceWith(wrapper.firstElementChild);
+  }
+};
+
 // 春櫻漫旅 2027 — 主程式邏輯 (100% 離線運作)
 
 let currentTab = "day-1";
@@ -187,7 +197,8 @@ function renderDayView(dayId) {
         </div>
       `;
     } else if (sp.image) {
-      mediaHtml = `<img class="spot-photo" src="${sp.image}" alt="${sp.name}" loading="lazy">`;
+      const onErr = sp.svgArt ? ` onerror="replaceWithFallbackSvg(this, '${sp.svgArt}')"` : "";
+      mediaHtml = `<img class="spot-photo" src="${sp.image}" alt="${sp.name}" loading="lazy"${onErr}>`;
     } else if (sp.svgArt) {
       mediaHtml = getSpotSvgIllustration(sp.svgArt);
     }
@@ -256,7 +267,9 @@ function renderDayView(dayId) {
 
     <section class="hotel-card">
       <div class="hotel-banner-label">🏨 ${day.id === 7 ? "旅程圓滿收尾" : "今晚入住・特色住宿介紹"}</div>
-      <div>${getSpotSvgIllustration(day.hotel.svgArt)}</div>
+      <div>${day.hotel.image
+        ? `<img class="spot-photo" src="${day.hotel.image}" alt="${day.hotel.name}" loading="lazy" onerror="replaceWithFallbackSvg(this, '${day.hotel.svgArt}')">`
+        : getSpotSvgIllustration(day.hotel.svgArt)}</div>
       <div class="hotel-body">
         <h3 class="spot-title">${day.hotel.name}</h3>
         <div class="spot-romaji">${day.hotel.romaji}</div>
